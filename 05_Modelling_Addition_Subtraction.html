@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modelling Addition & Subtraction with Tiles | Grade 8 Alberta Math</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Teacher Presentation Pause Overlay -->
+  <div id="pause-overlay" class="pause-overlay" role="dialog" aria-modal="true" aria-label="Presentation Paused">
+    <div class="pause-box">
+      <h2>⏸ Presentation Paused</h2>
+      <p>The lesson is paused for classroom discussion. All student progress and reading positions are preserved.</p>
+      <button type="button" id="btn-teacher-resume" class="btn btn-accent">▶ Resume Presentation</button>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="lesson-header">
+    <div class="header-top">
+      <div class="lesson-meta">
+        <span id="lesson-subject" class="badge-subject">Grade 8 • Mathematics</span>
+        <h1 id="lesson-title" class="lesson-title-header">Exploring Polynomials & Algebra Tiles</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="mode-switcher" role="group" aria-label="Teaching Mode">
+          <button type="button" id="btn-mode-student" class="mode-btn active">Student Mode</button>
+          <button type="button" id="btn-mode-teacher" class="mode-btn">Teacher-Led Mode</button>
+        </div>
+        <button type="button" id="btn-fullscreen" class="btn btn-outline btn-sm">Full Screen</button>
+      </div>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span id="progress-step-text">Section 1</span>
+        <span id="progress-percent-text">0% Complete</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teacher-Led Mode Controls -->
+  <section class="teacher-toolbar" aria-label="Teacher Controls">
+    <div class="teacher-toolbar-inner">
+      <div class="teacher-badge">
+        <span>🎓 Teacher-Led Presentation Mode</span>
+        <span id="teacher-step-counter" style="color:#cbd5e1;font-weight:400;margin-left:0.5rem;"></span>
+      </div>
+      <div class="teacher-actions">
+        <button type="button" id="btn-teacher-next-step" class="btn btn-primary btn-sm">Reveal Next Part ↓</button>
+        <button type="button" id="btn-teacher-reveal-all" class="btn btn-outline btn-sm">Show All on Slide</button>
+        <button type="button" id="btn-teacher-pause" class="btn btn-accent btn-sm">⏸ Pause Screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Text-to-Speech Reader Controls (Speaker icon only, no reader name shown) -->
+  <section class="tts-bar" aria-label="Audio Reader">
+    <div class="tts-container">
+      <div class="tts-controls">
+        <span style="font-size:1.25rem;" aria-hidden="true">🔊</span>
+        <button type="button" id="tts-play" class="btn btn-secondary btn-sm">▶ Read Aloud</button>
+        <button type="button" id="tts-pause" class="btn btn-outline btn-sm" disabled>⏸ Pause</button>
+        <button type="button" id="tts-resume" class="btn btn-outline btn-sm" disabled>⏯ Resume</button>
+        <button type="button" id="tts-stop" class="btn btn-outline btn-sm" disabled>⏹ Stop</button>
+        <button type="button" id="tts-restart" class="btn btn-outline btn-sm" disabled>↺ Restart</button>
+      </div>
+      <div>
+        <span id="tts-status" class="tts-status">Ready to read</span>
+        <span id="tts-notice" class="tts-notice"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Slide Content -->
+  <main class="lesson-main">
+    <article class="slide-card" id="readable-content">
+      <div class="slide-header">
+        <span class="section-tag">Section 5 • Visual Operations</span>
+        <h2 class="slide-title">Modelling Addition & Subtraction with Tiles</h2>
+      </div>
+
+      
+<div class="teacher-step">
+  <h3>Modelling Polynomial Addition &amp; Subtraction with Tiles</h3>
+  <ul class="lesson-list">
+    <li><strong>Adding Polynomials:</strong> Place the tiles for both polynomials onto the same mat, group matching shapes, and remove any <span class="vocab-term" data-vocab="zero pair">zero pairs</span>.</li>
+    <li><strong>Subtracting Polynomials:</strong> Subtracting a polynomial is the same as adding its <span class="vocab-term" data-vocab="opposite polynomial">opposite polynomial</span>—flip every tile in the second polynomial to its opposite colour, then combine!</li>
+  </ul>
+</div>
+
+<div class="visual-panel teacher-step mt-2 no-read" id="tile-sub-demo">
+  <h3>Interactive Visual Walkthrough: <span class="math-expr">(2x² − x + 3) − (x² − 2x + 1)</span></h3>
+  <p id="sub-demo-status" class="mt-1" style="font-weight:600;color:var(--primary);"></p>
+
+  <div class="tile-mat-split mt-1">
+    <div>
+      <p style="font-size:0.9rem;font-weight:700;margin-bottom:0.35rem;">First Polynomial: (2x² − x + 3)</p>
+      <div id="sub-mat-a" class="tile-mat-box"></div>
+    </div>
+    <div>
+      <p id="sub-mat-b-label" style="font-size:0.9rem;font-weight:700;margin-bottom:0.35rem;">Second Polynomial to Subtract: (x² − 2x + 1)</p>
+      <div id="sub-mat-b" class="tile-mat-box"></div>
+    </div>
+  </div>
+
+  <div class="mt-1" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+    <button type="button" id="btn-sub-step1" class="btn btn-primary btn-sm">Step 1: Flip Second Polynomial Tiles</button>
+    <button type="button" id="btn-sub-step2" class="btn btn-secondary btn-sm" disabled>Step 2: Combine &amp; Cancel Zero Pairs</button>
+    <button type="button" id="btn-sub-reset" class="btn btn-outline btn-sm">↺ Reset Walkthrough</button>
+  </div>
+</div>
+
+
+      <div id="teacher-step-prompt" class="teacher-step-prompt no-read">
+        <p class="mb-1"><strong>Teacher Control:</strong> Additional content is staged below.</p>
+        <button type="button" id="btn-teacher-next-step-inline" class="btn btn-primary btn-sm">Reveal Next Part ↓</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Bottom Single-Lesson Navigation -->
+  <footer class="lesson-footer">
+    <nav class="footer-nav" aria-label="Lesson Navigation">
+      <div class="nav-group">
+        <button type="button" id="btn-home" class="btn btn-outline">⌂ Home</button>
+        <button type="button" id="btn-back" class="btn btn-outline">← Back</button>
+      </div>
+
+      <div id="page-dots" class="page-dots" aria-label="Lesson Pages"></div>
+
+      <div class="nav-group">
+        <button type="button" id="btn-next" class="btn btn-primary">Next →</button>
+      </div>
+    </nav>
+  </footer>
+
+  <!-- Local Offline Scripts -->
+  <script src="js/lesson-config.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/teacher-controls.js"></script>
+  <script src="js/vocabulary.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alberta Grade 8 Mastery Check | Grade 8 Alberta Math</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Teacher Presentation Pause Overlay -->
+  <div id="pause-overlay" class="pause-overlay" role="dialog" aria-modal="true" aria-label="Presentation Paused">
+    <div class="pause-box">
+      <h2>⏸ Presentation Paused</h2>
+      <p>The lesson is paused for classroom discussion. All student progress and reading positions are preserved.</p>
+      <button type="button" id="btn-teacher-resume" class="btn btn-accent">▶ Resume Presentation</button>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Progress Header -->
+  <header class="lesson-header">
+    <div class="header-top">
+      <div class="lesson-meta">
+        <span id="lesson-subject" class="badge-subject">Grade 8 • Mathematics</span>
+        <h1 id="lesson-title" class="lesson-title-header">Exploring Polynomials & Algebra Tiles</h1>
+      </div>
+
+      <div class="header-controls">
+        <div class="mode-switcher" role="group" aria-label="Teaching Mode">
+          <button type="button" id="btn-mode-student" class="mode-btn active">Student Mode</button>
+          <button type="button" id="btn-mode-teacher" class="mode-btn">Teacher-Led Mode</button>
+        </div>
+        <button type="button" id="btn-fullscreen" class="btn btn-outline btn-sm">Full Screen</button>
+      </div>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span id="progress-step-text">Section 1</span>
+        <span id="progress-percent-text">0% Complete</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teacher-Led Mode Controls -->
+  <section class="teacher-toolbar" aria-label="Teacher Controls">
+    <div class="teacher-toolbar-inner">
+      <div class="teacher-badge">
+        <span>🎓 Teacher-Led Presentation Mode</span>
+        <span id="teacher-step-counter" style="color:#cbd5e1;font-weight:400;margin-left:0.5rem;"></span>
+      </div>
+      <div class="teacher-actions">
+        <button type="button" id="btn-teacher-next-step" class="btn btn-primary btn-sm">Reveal Next Part ↓</button>
+        <button type="button" id="btn-teacher-reveal-all" class="btn btn-outline btn-sm">Show All on Slide</button>
+        <button type="button" id="btn-teacher-pause" class="btn btn-accent btn-sm">⏸ Pause Screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Text-to-Speech Reader Controls (Speaker icon only, no reader name shown) -->
+  <section class="tts-bar" aria-label="Audio Reader">
+    <div class="tts-container">
+      <div class="tts-controls">
+        <span style="font-size:1.25rem;" aria-hidden="true">🔊</span>
+        <button type="button" id="tts-play" class="btn btn-secondary btn-sm">▶ Read Aloud</button>
+        <button type="button" id="tts-pause" class="btn btn-outline btn-sm" disabled>⏸ Pause</button>
+        <button type="button" id="tts-resume" class="btn btn-outline btn-sm" disabled>⏯ Resume</button>
+        <button type="button" id="tts-stop" class="btn btn-outline btn-sm" disabled>⏹ Stop</button>
+        <button type="button" id="tts-restart" class="btn btn-outline btn-sm" disabled>↺ Restart</button>
+      </div>
+      <div>
+        <span id="tts-status" class="tts-status">Ready to read</span>
+        <span id="tts-notice" class="tts-notice"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Slide Content -->
+  <main class="lesson-main">
+    <article class="slide-card" id="readable-content">
+      <div class="slide-header">
+        <span class="section-tag">Section 9 • Assessment</span>
+        <h2 class="slide-title">Alberta Grade 8 Mastery Check</h2>
+      </div>
+
+      
+<div class="teacher-step">
+  <h3>Alberta Grade 8 Mastery Check (8 Questions)</h3>
+  <p class="mt-1">Complete all eight questions covering vocabulary, degree, classification, algebra tiles, zero pairs, and polynomial operations.</p>
+
+  <div class="score-summary-bar no-read">
+    <div><strong>📊 Mastery Progress Tracker</strong></div>
+    <div id="quiz-score-display" style="font-weight:700;color:var(--primary);font-size:1.05rem;">Current Score: 0 / 8 (0%)</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-block interactive-box no-read">
+    <h3>Question 1: Identifying Parts of a Polynomial</h3>
+    <p>In the trinomial <span class="math-expr">5x² − 8x + 3</span>, which statement is true?</p>
+    <div class="quiz-options">
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="The coefficient of x includes the minus sign in front of 8, so it is −8, not +8.">A. The coefficient of x is 8.</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="The highest exponent on x is 2 (degree 2) and the term without a variable is +3.">B. The polynomial has degree 2 and a constant term of 3.</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Count the terms: 5x², −8x, and +3 make three terms (a trinomial).">C. It is a binomial because it has two variables.</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-check-answer">Check Answer</button>
+    <button type="button" class="btn btn-outline btn-sm btn-retry-question" style="display:none;">Try Again</button>
+    <div class="feedback-banner"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-block interactive-box no-read">
+    <h3>Question 2: Classifying After Simplifying</h3>
+    <p>How is the polynomial <span class="math-expr">4x² + 2x − 4x² + 7</span> classified once simplified?</p>
+    <div class="quiz-options">
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Look closely at 4x² and −4x²: they form a zero pair and cancel out completely!">A. A trinomial of degree 2</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="4x² − 4x² = 0, leaving 2x + 7, which has 2 terms (binomial) and highest exponent 1 (degree 1).">B. A binomial of degree 1</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="There are four terms initially, but 4x² and −4x² are like terms that cancel out.">C. A four-term polynomial of degree 2</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-check-answer">Check Answer</button>
+    <button type="button" class="btn btn-outline btn-sm btn-retry-question" style="display:none;">Try Again</button>
+    <div class="feedback-banner"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-block interactive-box no-read">
+    <h3>Question 3: Reading Algebra Tile Models</h3>
+    <p>An algebra tile mat contains <strong>3 blue +x² tiles</strong>, <strong>4 red −x tiles</strong>, and <strong>1 red −1 tile</strong>. Which polynomial does it model?</p>
+    <div class="quiz-options">
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="3 blue +x² = 3x², 4 red −x = −4x, and 1 red −1 = −1.">A. 3x² − 4x − 1</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Red tiles represent negative terms, so 4 red −x tiles must be −4x, not +4x.">B. 3x² + 4x − 1</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Blue tiles represent positive terms, so 3 blue +x² tiles equal +3x², not −3x².">C. −3x² − 4x + 1</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-check-answer">Check Answer</button>
+    <button type="button" class="btn btn-outline btn-sm btn-retry-question" style="display:none;">Try Again</button>
+    <div class="feedback-banner"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-block interactive-box no-read">
+    <h3>Question 4: Zero Pairs with Algebra Tiles</h3>
+    <p>A student places <strong>2 blue +x² tiles</strong>, <strong>3 red −x² tiles</strong>, <strong>5 blue +x tiles</strong>, and <strong>2 red −x tiles</strong> on a mat. After removing all zero pairs, what tiles remain?</p>
+    <div class="quiz-options">
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Compare +x² and −x²: 2 blue and 3 red leave 1 red −x² tile, not 1 blue +x² tile.">A. 1 blue +x² tile and 3 blue +x tiles</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="(2x² − 3x²) = −x² (1 red tile) and (5x − 2x) = +3x (3 blue tiles).">B. 1 red −x² tile and 3 blue +x tiles</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Zero pairs cancel out (+ and − of the same size). You should not add 2 + 3 = 5.">C. 5 red −x² tiles and 7 blue +x tiles</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-check-answer">Check Answer</button>
+    <button type="button" class="btn btn-outline btn-sm btn-retry-question" style="display:none;">Try Again</button>
+    <div class="feedback-banner"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-block interactive-box no-read">
+    <h3>Question 5: Adding Polynomials</h3>
+    <p>Simplify the expression: <span class="math-expr">(3x² + 4x − 2) + (2x² − 7x + 5)</span></p>
+    <div class="quiz-options">
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="3x² + 2x² = 5x², 4x − 7x = −3x, and −2 + 5 = +3.">A. 5x² − 3x + 3</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Check the x terms carefully: +4x combined with −7x equals −3x, not +11x.">B. 5x² + 11x + 3</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Do not add the exponents when combining like terms: 3x² + 2x² stays 5x², not 5x⁴.">C. 5x⁴ − 3x + 3</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-check-answer">Check Answer</button>
+    <button type="button" class="btn btn-outline btn-sm btn-retry-question" style="display:none;">Try Again</button>
+    <div class="feedback-banner"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="quiz-block interactive-box no-read">
+    <h3>Question 6: Opposite Polynomials (Flipping Tiles)</h3>
+    <p>What is the opposite polynomial of <span class="math-expr">−4x² + 6x − 9</span>?</p>
+    <div class="quiz-options">
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="To find the opposite polynomial, you must flip the sign of EVERY term, including +6x and −9.">A. 4x² + 6x − 9</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="Flipping every tile colour changes −4x² to +4x², +6x to −6x, and −9 to +9.">B. 4x² − 6x + 9</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Check the constant term: the opposite of −9 is +9.">C. 4x² − 6x − 9</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-check-answer">Check Answer</button>
+    <button type="button" class="btn btn-outline btn-sm btn-retry-question" style="display:none;">Try Again</button>
+    <div class="feedback-banner"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="quiz-block interactive-box no-read">
+    <h3>Question 7: Subtracting Polynomials</h3>
+    <p>Simplify: <span class="math-expr">(5x² − 3x + 2) − (2x² − 5x + 6)</span></p>
+    <div class="quiz-options">
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Remember to flip the signs inside the second bracket: −(−5x) becomes +5x, so −3x + 5x = +2x.">A. 3x² − 8x − 4</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Check the constant term: 2 − 6 = −4, not +8.">B. 3x² + 2x + 8</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="(5x² − 2x²) + (−3x + 5x) + (2 − 6) = 3x² + 2x − 4.">C. 3x² + 2x − 4</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-check-answer">Check Answer</button>
+    <button type="button" class="btn btn-outline btn-sm btn-retry-question" style="display:none;">Try Again</button>
+    <div class="feedback-banner"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="quiz-block interactive-box no-read">
+    <h3>Question 8: Geometric Application (Perimeter)</h3>
+    <p>A rectangle has a perimeter represented by <span class="math-expr">6x + 10</span>. If two of its sides have a combined length of <span class="math-expr">2x + 4</span>, what is the combined length of the other two sides?</p>
+    <div class="quiz-options">
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="Remember to subtract both terms in (2x + 4): 10 − 4 = 6, not 14.">A. 4x + 14</button>
+      <button type="button" class="quiz-option" data-correct="true" data-feedback="(6x + 10) − (2x + 4) = (6x − 2x) + (10 − 4) = 4x + 6.">B. 4x + 6</button>
+      <button type="button" class="quiz-option" data-correct="false" data-feedback="You need to subtract (2x + 4) from the total perimeter (6x + 10), rather than adding them.">C. 8x + 14</button>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm btn-check-answer">Check Answer</button>
+    <button type="button" class="btn btn-outline btn-sm btn-retry-question" style="display:none;">Try Again</button>
+    <div class="feedback-banner"></div>
+  </div>
+</div>
+
+
+      <div id="teacher-step-prompt" class="teacher-step-prompt no-read">
+        <p class="mb-1"><strong>Teacher Control:</strong> Additional content is staged below.</p>
+        <button type="button" id="btn-teacher-next-step-inline" class="btn btn-primary btn-sm">Reveal Next Part ↓</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Bottom Single-Lesson Navigation -->
+  <footer class="lesson-footer">
+    <nav class="footer-nav" aria-label="Lesson Navigation">
+      <div class="nav-group">
+        <button type="button" id="btn-home" class="btn btn-outline">⌂ Home</button>
+        <button type="button" id="btn-back" class="btn btn-outline">← Back</button>
+      </div>
+
+      <div id="page-dots" class="page-dots" aria-label="Lesson Pages"></div>
+
+      <div class="nav-group">
+        <button type="button" id="btn-next" class="btn btn-primary">Next →</button>
+      </div>
+    </nav>
+  </footer>
+
+  <!-- Local Offline Scripts -->
+  <script src="js/lesson-config.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/teacher-controls.js"></script>
+  <script src="js/vocabulary.js"></script>
+  <script src="js/interactions.js"></script>
+</body>
+</html>
